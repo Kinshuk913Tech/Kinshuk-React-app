@@ -9,7 +9,7 @@ const Home = () => {
   
    
 
-  const API_KEY = "dd45498236a81067b9c6f38630efdedc";
+  const API_KEY = import.meta.env.VITE_API_KEY;
 
   useEffect(() => {
     fetch(
