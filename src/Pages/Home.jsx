@@ -10,17 +10,31 @@ const Home = () => {
    
 
   const API_KEY = import.meta.env.VITE_API_KEY;
+useEffect(() => {
+    // 1. Prevent the fetch if the API_KEY is missing
+    if (!API_KEY) {
+      console.error("VITE_API_KEY is missing! Check your .env or Vercel settings.");
+      return;
+    }
 
-  useEffect(() => {
     fetch(
-          `https://gnews.io/api/v4/top-headlines?token=${API_KEY}&lang=${language}&country=in&category=${category}&max=10`,
+      `https://gnews.io/api/v4/top-headlines?token=${API_KEY}&lang=${language}&country=in&category=${category}&max=10`
     )
       .then((res) => res.json())
       .then((data) => {
-        setArticles(data.articles);
+        // 2. Safety Check: Only set articles if they actually exist in the response
+        if (data.articles) {
+          setArticles(data.articles);
+        } else {
+          console.error("API Error:", data.errors || "No articles found");
+          setArticles([]); // Keep it as an empty array to prevent .map() crashes
+        }
       })
-      .catch((err) => console.log(err));
-  }, [category, language]);
+      .catch((err) => {
+        console.log("Fetch error:", err);
+        setArticles([]); // Reset to empty array on network failure
+      });
+  }, [category, language, API_KEY]);;
 
   return (
   
