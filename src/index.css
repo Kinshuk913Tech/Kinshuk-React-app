@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Tailwind v4 uses the single `@import` style.
+   The old `@tailwind base/components/utilities` directives are v3 syntax and can cause errors with tailwindcss v4. */
